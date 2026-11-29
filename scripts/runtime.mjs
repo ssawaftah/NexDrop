@@ -1,4 +1,4 @@
-import { randomBytes } from 'node:crypto'
+import { createHash, randomBytes } from 'node:crypto'
 import { readFile, readdir } from 'node:fs/promises'
 import { build } from 'esbuild'
 import { Miniflare, convertV4MiniflareOptions } from 'miniflare'
@@ -20,7 +20,7 @@ async function assets(request) {
   }
 }
 
-export async function startRuntime({ port = 0, persist = false, origin, secret = randomBytes(32).toString('hex'), extensions = '', quota } = {}) {
+export async function startRuntime({ port = 0, persist = false, origin, secret = randomBytes(32).toString('hex'), extensions = '', quota, hashedBootstrap = false, edgeLimit } = {}) {
   const bundled = await build({ entryPoints: ['apps/api/src/index.ts'], absWorkingDir: root.pathname, bundle: true, format: 'esm', platform: 'neutral', mainFields: ['module','main'], write: false, target: 'es2024' })
   const worker = new Miniflare(convertV4MiniflareOptions({
     host: '127.0.0.1', name: 'nexdrop-local',
@@ -35,9 +35,11 @@ export async function startRuntime({ port = 0, persist = false, origin, secret =
     r2Persist: persist ? './.local/r2' : false,
     bindings: {
       APP_ENV: 'development', APP_ORIGIN: origin ?? 'http://localhost:' + port,
-      BOOTSTRAP_SECRET: secret, EXTENSION_ORIGINS: extensions,
+      ...(hashedBootstrap ? { BOOTSTRAP_SECRET_HASH: createHash('sha256').update(secret).digest('hex') } : { BOOTSTRAP_SECRET: secret }),
+      EXTENSION_ORIGINS: extensions,
       ...(quota ? { MAX_OWNER_BYTES: String(quota) } : {}),
     },
+    ratelimits: edgeLimit ? { API_GATE: { namespace_id: '530941029', simple: { limit: edgeLimit, period: 60 } } } : undefined,
     serviceBindings: { ASSETS: assets },
     unsafeTriggerHandlers: true,
   }))

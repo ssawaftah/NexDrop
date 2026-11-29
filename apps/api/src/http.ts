@@ -9,6 +9,8 @@ export interface Env {
   EXTENSION_ORIGINS?: string
   APP_ENV?: string
   BOOTSTRAP_SECRET?: string
+  BOOTSTRAP_SECRET_HASH?: string
+  API_GATE?: RateLimit
   MAX_FILE_BYTES?: string
   MAX_OWNER_BYTES?: string
   RETENTION_HOURS?: string
@@ -76,6 +78,12 @@ export function bearer(request: Request) {
   const result = credential.safeParse(request.headers.get('Authorization')?.replace(/^Bearer /, ''))
   if (!result.success || !request.headers.get('Authorization')?.startsWith('Bearer ')) fail(401, 'UNAUTHORIZED', 'Pair this device first')
   return result.data
+}
+
+export async function edgeRate(env: Env, key: string) {
+  if (!env.API_GATE) return
+  const { success } = await env.API_GATE.limit({ key })
+  if (!success) fail(429, 'RATE_LIMIT', 'Too many requests')
 }
 
 export async function rate(env: Env, bucket: string, max: number) {

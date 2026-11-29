@@ -9,6 +9,7 @@ export default defineConfig({
     observability: { enabled: true, logs: { invocationLogs: false }, traces: { enabled: false } },
     env: {
       ASSETS: bindings.assets(),
+      API_GATE: bindings.rateLimit({ namespace: '530941029', simple: { limit: 240, period: 60 } }),
       DB: bindings.d1({ id: process.env.NEXDROP_D1_ID ?? '00000000-0000-4000-8000-000000000000', name: 'nexdrop' }),
       FILES: bindings.r2({ name: process.env.NEXDROP_R2_BUCKET ?? 'nexdrop-private' }),
       APP_ENV: bindings.text('production'),

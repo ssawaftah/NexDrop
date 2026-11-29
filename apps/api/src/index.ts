@@ -1,7 +1,7 @@
 import { opaqueId } from '../../../packages/shared/src/index'
 import { authenticate, bootstrap, claim, devices, exchange, pairings } from './auth/devices'
 import { cleanup } from './jobs/cleanup'
-import { fail, HttpError, json, rate } from './http'
+import { edgeRate, fail, HttpError, json, rate } from './http'
 import type { Env } from './http'
 import { policy, redeem, transfers } from './routes/transfers'
 
@@ -60,6 +60,7 @@ export default {
     try {
       const development = env.APP_ENV === 'development' && ['localhost', '127.0.0.1', '[::1]'].includes(url.hostname)
       if (url.protocol !== 'https:' && !development) fail(403, 'HTTPS_REQUIRED', 'Use HTTPS')
+      if (env.APP_ENV === 'production' && url.origin !== env.APP_ORIGIN) fail(404, 'NOT_FOUND', 'Route not found')
       if (api && origin && !cors) fail(403, 'ORIGIN_DENIED', 'Origin is not allowed')
       if (api && request.method === 'OPTIONS') {
         const method = request.headers.get('Access-Control-Request-Method') ?? ''
@@ -71,7 +72,10 @@ export default {
           'Access-Control-Max-Age': '300',
         } }), cors, true)
       }
-      if (url.pathname.startsWith(prefix)) return secure(await route(request, env, url), cors, true)
+      if (url.pathname.startsWith(prefix)) {
+        if (url.pathname !== prefix + 'health') await edgeRate(env, 'ip:' + (request.headers.get('CF-Connecting-IP') ?? 'unknown'))
+        return secure(await route(request, env, url), cors, true)
+      }
       if (api || !env.ASSETS) fail(404, 'NOT_FOUND', 'Route not found')
       return secure(await env.ASSETS.fetch(request), null, false)
     } catch (error) {

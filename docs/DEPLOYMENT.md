@@ -1,4 +1,16 @@
-# Deployment plan (not executed)
+# Deployment and maintenance
+
+## Live deployment
+
+NexDrop is deployed at [nexdrop.idriverjo.workers.dev](https://nexdrop.idriverjo.workers.dev/) on the account’s existing Workers subdomain. The Worker `nexdrop` runs the built PWA and API with D1 database `nexdrop` and R2 Standard bucket `nexdrop-private`. The bucket’s public domain is disabled and it has no custom domains. The D1 primary was requested in Eastern Europe, matching the R2 bucket’s location.
+
+The setup code is delivered privately to the owner. Cloudflare stores its SHA-256 digest in the secret binding `BOOTSTRAP_SECRET_HASH`. Creating the first owner locks initial setup atomically. The legacy `BOOTSTRAP_SECRET` binding is supported for existing deployments.
+
+The Worker accepts only the configured HTTPS origin and exact Chrome extension origin in production. Cloudflare’s rate limiter applies per edge location and uses separate IP and device keys. D1 still enforces transfer quotas and tighter enrollment, upload, reservation, and ticket limits. The Worker runs cleanup every five minutes, and R2 has an eight-day expiry rule for the `transfers/` prefix as a backstop. The app default retention remains 24 hours.
+
+The deployment uses the account’s existing services without a change to its billing configuration. R2 usage beyond the account’s included Standard allowance can incur charges.
+
+## Initial provisioning checklist
 
 1. Verify current Cloudflare docs and CLI for new Workers projects (see REFERENCES). Generate and document one supported configuration format, lock dependencies and configure local/staging/production separately. Worker serves built PWA static assets and API under one origin; create D1 and private R2 only after owner authorization. Do not assume existing credentials or account IDs.
 2. Configure named D1/R2 bindings (e.g., DB and FILES), setup secret via secret manager, exact allowed extension origin(s), environment and policy limits. No actual secrets in .env.example. Add scheduled cleanup via current supported Cron Triggers and document delay/retry; optional bucket lifecycle safety net chosen with retention constraints.
@@ -27,7 +39,7 @@ npx cf build
 npx cf deploy --prebuilt --mode production
 ```
 
-Set the `BOOTSTRAP_SECRET` Worker secret in the dashboard with a freshly generated 32-byte hex value. Complete setup in the HTTPS web UI and remove the Worker secret after bootstrap. The database independently rejects a second bootstrap. The configuration defaults for D1 and the public origin are build placeholders and must be overridden by actual staging identifiers. Set the Cron trigger if it is absent after deployment. Cleanup runs every five minutes under the current config.
+Generate a 32-byte hexadecimal setup code. Set `BOOTSTRAP_SECRET_HASH` as a Worker secret in the dashboard to the lowercase SHA-256 hash of the code’s ASCII characters. Share the original code privately with the owner, who enters it in the HTTPS app. Remove the secret after successfully setting up the owner. The database independently rejects a second bootstrap. The configuration defaults for D1 and the public origin are build placeholders and must be overridden by actual staging identifiers. Set the Cron trigger if it is absent after deployment. Cleanup runs every five minutes under the current config.
 
 ### Owner recovery
 

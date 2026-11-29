@@ -1,7 +1,7 @@
 import { z } from 'zod'
 import { clientDevice, credential, defaults, deviceLabel } from '../../../../packages/shared/src/index'
 import type { Device } from '../../../../packages/shared/src/index'
-import { bearer, fail, iso, json, now, rate, readJson, secret, sessionExpiry, sha } from '../http'
+import { bearer, edgeRate, fail, iso, json, now, rate, readJson, secret, sessionExpiry, sha } from '../http'
 import type { Env } from '../http'
 
 export const alive = 'revoked_at IS NULL AND expires_at > ?'
@@ -13,16 +13,18 @@ export async function authenticate(env: Env, request: Request) {
   const device = await env.DB.prepare(`SELECT id,label,platform,role FROM devices WHERE token_hash = ? AND ${alive}`)
     .bind(tokenHash, now()).first<Device>()
   if (!device) fail(401, 'UNAUTHORIZED', 'Device is expired or revoked')
-  await rate(env, 'device:' + device.id, 180)
+  if (env.API_GATE) await edgeRate(env, 'device:' + device.id)
+  else await rate(env, 'device:' + device.id, 180)
   return device
 }
 
 export async function bootstrap(env: Env, request: Request) {
   const payload = await readJson(request, clientDevice.extend({ secret: credential }))
-  const expected = env.BOOTSTRAP_SECRET
-  if (!expected || !credential.safeParse(expected).success) fail(403, 'BOOTSTRAP_DISABLED', 'Setup is disabled')
+  const legacySecret = credential.safeParse(env.BOOTSTRAP_SECRET)
+  const expectedHash = env.BOOTSTRAP_SECRET_HASH ?? (legacySecret.success ? await sha(legacySecret.data) : undefined)
+  if (!expectedHash || !credential.safeParse(expectedHash).success) fail(403, 'BOOTSTRAP_DISABLED', 'Setup is disabled')
   const encode = new TextEncoder()
-  const [actualHash, expectedHash] = await Promise.all([sha(payload.secret), sha(expected)])
+  const actualHash = await sha(payload.secret)
   if (!crypto.subtle.timingSafeEqual(encode.encode(actualHash), encode.encode(expectedHash))) {
     fail(403, 'BOOTSTRAP_DENIED', 'Setup secret is incorrect')
   }
