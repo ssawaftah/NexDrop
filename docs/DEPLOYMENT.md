@@ -12,7 +12,7 @@ The deployment uses the account’s existing services without a change to its bi
 
 ## Chrome distribution
 
-The Checks workflow rebuilds the Chrome extension against the live HTTPS origin after the test suite succeeds. Download the **NexDrop-Chrome-0.1.0** artifact from the latest successful workflow run while signed in to the private repository. Each artifact stays available for 30 days. An unpacked build can also be regenerated with `NEXDROP_ORIGIN=https://nexdrop.idriverjo.workers.dev npm run build:extension`.
+The verified ZIP is maintained on the private `chrome-packages` branch and linked from the README. The Checks workflow also rebuilds the extension against the live HTTPS origin after the test suite passes and retains each artifact for 30 days. An unpacked build can be regenerated with `NEXDROP_ORIGIN=https://nexdrop.idriverjo.workers.dev npm run build:extension`.
 
 ## Initial provisioning checklist
 
