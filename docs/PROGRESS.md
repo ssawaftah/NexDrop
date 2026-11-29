@@ -26,3 +26,11 @@ The first GitHub Actions run reached browser installation after passing the othe
 - Measure notification latency on a desktop while switching profiles, suspending the machine, closing Chrome, and reopening it. Check notification opt-in, restricted download destinations, browser security prompts, and an interrupted download followed by manual retry.
 - Verify staging over HTTPS using the configured Cloudflare account, exact extension allowlist, private bucket settings, production request ceilings, scheduled cleanup delays, deletion retries under service faults, and billing telemetry.
 - Local tests used synthetic fixtures. No Cloudflare resource provisioning, deployment, billing activation, or extension publishing was performed.
+
+## Production verification on 29 November 2026
+
+- The HTTPS app, health endpoint, install manifest, and service worker responded successfully on `nexdrop.idriverjo.workers.dev`. The deployed Worker has private R2, D1, a five-minute cleanup schedule, and exact production origin bindings.
+- Chrome for Testing loaded the production extension with its stable ID. It paired with the live PWA at a 360 px phone viewport and saved a 1 KiB fixture in each direction. The mobile layout rendered Arabic RTL and acquired a service worker.
+- The live API preserved the SHA-256 digest of 1 MiB and 25 MiB fixtures in both directions. Tests verified exact CORS, rejection of the setup digest as a setup code, atomic bootstrap, download authorization, no-store responses, and rejection of both the device token and its outstanding ticket after revocation.
+- Local lint, type checking, builds, two unit tests, five integration tests, and one Chrome browser test passed. The new integration case covers hashed bootstrap and an edge rate-limit response.
+- Installation on physical iOS and Android devices and OS-level notifications remain manual checks. Live transfers used synthetic fixtures and the account’s billing configuration was left unchanged.

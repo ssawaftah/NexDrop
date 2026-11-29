@@ -1,6 +1,8 @@
 import { fileURLToPath } from 'node:url'
 import { defineConfig } from 'vite'
 
+const manifestPublicKey = 'MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA8g19CQKoV0ZANADmYf8xd885axxoQQ3qBsUB8fcmZkNLXPwnAoHU84lUYzRY8Jt7uyT8k6HtZn66zTOMo38Quqjxh1FQWYawKDlKkh1F9ZNE6bRnn+3z2bYleg5Vw+jDUa1wTbOqBDxQ6agaIUJ0WT0n+i9Sza59sYvEnwgTD7CmEuKlh9sHHFmYXwOLbtPvSiFYnP0T78WeBcr1NH//xSc/GZcXJHuxB2pbGCfG9t7dRSASVoU9M5Au2C0cv2SeFp+xcN+V9LEWbxoXSF0vAQqp57yvp3F0esDbr71KN6eFOxfWh2OEIQnBjfDVat0g/JcPjpG95U/7DkuZUE1wfwIDAQAB'
+
 const root = fileURLToPath(new URL('.', import.meta.url))
 const url = new URL(process.env.NEXDROP_ORIGIN || 'http://localhost:8787')
 if (url.origin !== url.href.slice(0, -1) || !(url.protocol === 'https:' || (url.protocol === 'http:' && ['localhost','127.0.0.1'].includes(url.hostname)))) {
@@ -22,6 +24,7 @@ export default defineConfig({
     generateBundle() {
       this.emitFile({ type: 'asset', fileName: 'manifest.json', source: JSON.stringify({
         manifest_version: 3,
+        key: manifestPublicKey,
         name: 'NexDrop',
         version: '0.1.0',
         description: 'Transfer files and text between your paired devices.',

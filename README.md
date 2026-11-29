@@ -2,6 +2,16 @@
 
 NexDrop is a private, temporary file relay for one owner and up to five paired devices. An installable phone web app and a Chrome extension send original files, text, and links in both directions over the internet. A recipient can be offline when a transfer is sent. The interfaces support English and Arabic.
 
+## Use NexDrop online
+
+Open [NexDrop](https://nexdrop.idriverjo.workers.dev/) on the phone you want to use as the owner device. Choose **Set up the owner device** and enter the one-time code supplied privately with the deployment. Use Safari’s Add to Home Screen on iOS or Chrome’s install menu on Android.
+
+1. Download [NexDrop-Chrome-0.1.0.zip](https://github.com/ssawaftah/NexDrop/releases/download/v0.1.0/NexDrop-Chrome-0.1.0.zip) from the private repository and extract it.
+2. In `chrome://extensions`, enable **Developer mode** and choose **Load unpacked**. Select the extracted folder containing `manifest.json`.
+3. In the phone’s **Settings**, create a pairing link. Paste it into the extension’s **Options**, compare the codes on both devices, approve from the phone, and finish pairing in Chrome.
+
+The production package has the stable extension ID `hflgglbnlnkmgjpfofmafhepkeadeadd`. Use separate Chrome profiles to keep live and local sessions independent. Deployment, verification, and recovery details are in [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md).
+
 ## Run locally
 
 Use Node.js 24 and npm. The local runtime uses workerd through Miniflare, with local D1 and R2 bindings and no Cloudflare account.
@@ -26,7 +36,7 @@ Open `http://localhost:8787`, choose **Set up the owner device**, and enter the 
 4. On the web app, go to **Settings**, create a pairing link, and copy the link or code. Open NexDrop’s extension options and paste it. Compare the six-digit code shown on both devices, approve it on the creator, and finish pairing on Chrome.
 5. Choose the recipient and send a test file. On Chrome, a download counts as received after Chrome confirms completion. On the phone, use **Confirm I saved it** after saving. Text is copied as plain text.
 
-To use a different local port, set `NEXDROP_LOCAL_PORT` for the emulator and build the extension with the corresponding `NEXDROP_ORIGIN`. Unpacked extension IDs can change when the unpacked path or build key changes. Check the ID before updating the allowlist.
+To use a different local port, set `NEXDROP_LOCAL_PORT` for the emulator and build the extension with the corresponding `NEXDROP_ORIGIN`. The bundled manifest key keeps the extension ID stable across unpacked paths. Recheck the ID if the manifest key changes.
 
 ### Install on a phone
 

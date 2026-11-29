@@ -173,3 +173,20 @@ test('limits declared batches and rejects a nonparticipant transfer id', async t
   assert.equal((await outcomes.find(response => response.status === 409).json()).error.code, 'BATCH_LIMIT')
   await s.expect('/transfers/' + crypto.randomUUID() + '/content', 404, { token: peer.token })
 })
+
+test('a hashed bootstrap accepts only the original code and the edge gate returns 429', async t => {
+  const runtime = await startRuntime({ origin: webOrigin, hashedBootstrap: true, edgeLimit: 3 })
+  t.after(() => runtime.worker.dispose())
+  const bootstrap = secret => runtime.worker.dispatchFetch(base + '/bootstrap', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', Origin: webOrigin },
+    body: JSON.stringify({ label: 'Phone', platform: 'web', secret }),
+  })
+  assert.equal((await bootstrap(hash(runtime.secret))).status, 403)
+  const setup = await bootstrap(runtime.secret)
+  assert.equal(setup.status, 201)
+  assert.equal((await bootstrap(runtime.secret)).status, 409)
+  const blocked = await runtime.worker.dispatchFetch(base + '/devices')
+  assert.equal(blocked.status, 429)
+  assert.equal(blocked.headers.get('Retry-After'), '60')
+})
