@@ -4,9 +4,9 @@ NexDrop is a private, temporary file relay for one owner and up to five paired d
 
 ## Use NexDrop online
 
-Open [NexDrop](https://nexdrop.idriverjo.workers.dev/) on the phone you want to use as the owner device. Choose **Set up the owner device** and enter the one-time code supplied privately with the deployment. Use Safari’s Add to Home Screen on iOS or Chrome’s install menu on Android.
+Open [NexDrop](https://nexdrop.idriverjo.workers.dev/) on the phone you want to use as the owner device. If you want the installed app, use Safari’s Add to Home Screen on iOS or Chrome’s install menu on Android first. Open NexDrop from the home screen after installation. Choose **Set up the owner device** in the app or browser you plan to keep using and enter the one-time code supplied privately with the deployment.
 
-1. Open the latest successful [Checks run](https://github.com/ssawaftah/NexDrop/actions/workflows/ci.yml) while signed in to GitHub. Download the **NexDrop-Chrome-0.1.0** artifact and extract it.
+1. While signed in to GitHub, open [NexDrop-Chrome-0.1.0.zip](https://github.com/ssawaftah/NexDrop/blob/e023464e9414974055bcc2d6ed85e9cbea39a305/NexDrop-Chrome-0.1.0.zip), choose **Download raw file**, and extract it.
 2. In `chrome://extensions`, enable **Developer mode** and choose **Load unpacked**. Select the extracted folder containing `manifest.json`.
 3. In the phone’s **Settings**, create a pairing link. Paste it into the extension’s **Options**, compare the codes on both devices, approve from the phone, and finish pairing in Chrome.
 

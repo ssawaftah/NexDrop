@@ -25,7 +25,7 @@ The first GitHub Actions run reached browser installation after passing the othe
 - Install and run on physical iOS Safari and Android Chrome devices. Exercise native photo selection, QR scanning, saving to the Files/downloads interface, Arabic and English keyboard navigation, and offline recovery. Verify with VoiceOver and TalkBack.
 - Measure notification latency on a desktop while switching profiles, suspending the machine, closing Chrome, and reopening it. Check notification opt-in, restricted download destinations, browser security prompts, and an interrupted download followed by manual retry.
 - Verify staging over HTTPS using the configured Cloudflare account, exact extension allowlist, private bucket settings, production request ceilings, scheduled cleanup delays, deletion retries under service faults, and billing telemetry.
-- Local tests used synthetic fixtures. No Cloudflare resource provisioning, deployment, billing activation, or extension publishing was performed.
+- This local verification used synthetic fixtures and preceded production deployment.
 
 ## Production verification on 29 November 2026
 
@@ -34,3 +34,5 @@ The first GitHub Actions run reached browser installation after passing the othe
 - The live API preserved the SHA-256 digest of 1 MiB and 25 MiB fixtures in both directions. Tests verified exact CORS, rejection of the setup digest as a setup code, atomic bootstrap, download authorization, no-store responses, and rejection of both the device token and its outstanding ticket after revocation.
 - Local lint, type checking, builds, two unit tests, five integration tests, and one Chrome browser test passed. The new integration case covers hashed bootstrap and an edge rate-limit response.
 - Installation on physical iOS and Android devices and OS-level notifications remain manual checks. Live transfers used synthetic fixtures and the account’s billing configuration was left unchanged.
+- Production scheduled cleanup deleted all seven synthetic R2 objects. The temporary owner and peer records, device sessions, transfer records, and tickets were cleared. The bucket and installation were verified empty for the first owner.
+- GitHub Actions completed all checks and built the live Chrome artifact. The permanent private ZIP was read back through the repository API and matched the original byte for byte.
