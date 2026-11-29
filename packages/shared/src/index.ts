@@ -5,6 +5,9 @@ export const deviceLabel = z.string().trim().min(1).max(60)
 export const credential = z.string().regex(/^[a-f0-9]{64}$/)
 export const opaqueId = z.uuid()
 export const clientDevice = z.strictObject({ label: deviceLabel, platform: z.enum(['web', 'chrome']) })
+export const startChromePairing = z.strictObject({ label: deviceLabel, tokenHash: credential })
+export const approveChromePairing = z.strictObject({ scanToken: credential })
+export type ChromePairing = { deviceId: string; scanToken: string; expiresAt: string }
 export const createTransfer = z.strictObject({
   destinationDeviceId: opaqueId,
   kind: z.enum(['file', 'text']),

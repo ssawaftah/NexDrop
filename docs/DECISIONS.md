@@ -28,3 +28,8 @@ Append dated decisions as implementation proceeds, including changed alternative
 - Cloudflare’s native edge rate limiter gates production API requests and replaces per-request D1 counter writes for authenticated reads. D1 retains the narrower mutation limits and atomic quota tests. The production Worker checks the requested URL against the configured HTTPS origin.
 - The Chrome package embeds a public manifest key to preserve its ID across unpacked directories. The verified ZIP is kept on a separate private GitHub branch for an immutable download link. Checks also uploads later successful production builds with a 30-day retention period. A future store listing would use its assigned identity and a corresponding origin allowlist entry.
 - Cloudflare holds only a SHA-256 digest of the new one-time setup code. The existing raw secret mechanism remains available for local and earlier deployments. Production smoke tests use a separate temporary code and synthetic devices, then the installation is reset for its owner.
+
+
+### Scan-to-pair for Chrome
+
+The owner’s deliberate scan authorizes a pending Chrome request. The short-lived QR contains a separate capability from the Chrome device token. D1 uses the request ID as the device ID to enforce one activation and check the active-device limit in the same statement. The Chrome package uses its existing stable ID. The owner scanner decodes frames locally with jsQR and can read an image when the camera is unavailable.

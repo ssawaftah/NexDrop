@@ -1,5 +1,6 @@
 import { opaqueId } from '../../../packages/shared/src/index'
 import { authenticate, bootstrap, claim, devices, exchange, pairings } from './auth/devices'
+import { createChromePairing, scanChromePairing } from './auth/chrome-pairing'
 import { cleanup } from './jobs/cleanup'
 import { edgeRate, fail, HttpError, json, rate } from './http'
 import type { Env } from './http'
@@ -13,7 +14,7 @@ const securityHeaders = {
   'X-Frame-Options': 'DENY',
   'Referrer-Policy': 'no-referrer',
   'Permissions-Policy': 'camera=(self), microphone=(), geolocation=()',
-  'Content-Security-Policy': "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; manifest-src 'self'; worker-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'self'",
+  'Content-Security-Policy': "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; connect-src 'self'; manifest-src 'self'; worker-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'self'",
 }
 
 function secure(response: Response, cors: string | null, api: boolean) {
@@ -34,6 +35,8 @@ async function route(request: Request, env: Env, url: URL) {
   if (rest.length || !methods.includes(method)) fail(404, 'NOT_FOUND', 'Route not found')
   if (path === 'health' && method === 'GET') return json({ ok: true })
   if (resource === 'download' && id && !action && method === 'GET') return redeem(env, id)
+  if (path === 'chrome-pairings' && method === 'POST') return createChromePairing(env, request)
+  if (path === 'chrome-pairings/scan' && method === 'POST') return scanChromePairing(env, request, await authenticate(env, request))
   if (id && id !== 'claim' && !opaqueId.safeParse(id).success) fail(404, 'NOT_FOUND', 'Route not found')
   if (method === 'POST' && (path === 'bootstrap' || path === 'pairings/claim' || (resource === 'pairings' && id && action === 'exchange'))) {
     const ip = request.headers.get('CF-Connecting-IP') ?? 'local'

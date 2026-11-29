@@ -85,7 +85,7 @@ export function App({ platform, initial }: { platform: Platform; initial: Tab })
   }, [sync, platform.kind])
 
   const own = snapshot.devices.find(item => item.id === session?.deviceId)
-  const changed = () => void sync()
+  const changed = useCallback(() => void sync(), [sync])
   const listProps = { api, platform, saves, states, t, changed }
 
   return <main className={platform.kind === 'chrome' && initial === 'inbox' ? 'shell popup' : 'shell'}>

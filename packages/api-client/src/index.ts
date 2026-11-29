@@ -1,4 +1,4 @@
-import type { ApiFailure, CreateTransfer, Device, Pairing, Policy, Session, Transfer, TransferPage } from '../../shared/src/index'
+import type { ApiFailure, ChromePairing, CreateTransfer, Device, Pairing, Policy, Session, Transfer, TransferPage } from '../../shared/src/index'
 
 export class ApiError extends Error {
   constructor(readonly code: string, readonly status: number, message: string) { super(message) }
@@ -19,17 +19,17 @@ export class Api {
     return headers
   }
 
-  private async send(path: string, method = 'GET', data?: unknown, extra?: HeadersInit) {
+  private async send(path: string, method = 'GET', data?: unknown, extra?: HeadersInit, signal?: AbortSignal) {
     const headers = this.headers(extra)
     if (data !== undefined) headers.set('Content-Type', 'application/json')
     return check(await fetch(this.base + '/api/v1' + path, {
       method, headers, body: data === undefined ? undefined : JSON.stringify(data),
-      credentials: 'omit', redirect: 'error', cache: 'no-store',
+      signal, credentials: 'omit', redirect: 'error', cache: 'no-store',
     }))
   }
 
-  private async json<T>(path: string, method?: string, data?: unknown, extra?: HeadersInit): Promise<T> {
-    return (await this.send(path, method, data, extra)).json()
+  private async json<T>(path: string, method?: string, data?: unknown, extra?: HeadersInit, signal?: AbortSignal): Promise<T> {
+    return (await this.send(path, method, data, extra, signal)).json()
   }
 
   bootstrap(label: string, platform: Device['platform'], secret: string) {
@@ -42,7 +42,13 @@ export class Api {
   pairings() { return this.json<Pairing[]>('/pairings') }
   invite() { return this.json<{ id: string; invite: string; expiresAt: string }>('/pairings', 'POST', {}) }
   approve(id: string, code: string) { return this.json('/pairings/' + id + '/approve', 'POST', { code }) }
-  devices() { return this.json<Device[]>('/devices') }
+  createChromePairing(label: string, tokenHash: string) {
+    return this.json<ChromePairing>('/chrome-pairings', 'POST', { label, tokenHash })
+  }
+  scanChromePairing(scanToken: string) {
+    return this.json<Device>('/chrome-pairings/scan', 'POST', { scanToken })
+  }
+  devices(signal?: AbortSignal) { return this.json<Device[]>('/devices', undefined, undefined, undefined, signal) }
   policy() { return this.json<Policy>('/policy') }
   rename(id: string, label: string) { return this.json('/devices/' + id, 'PATCH', { label }) }
   revoke(id: string) { return this.json('/devices/' + id, 'DELETE') }

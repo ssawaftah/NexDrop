@@ -26,7 +26,7 @@ export default defineConfig({
         manifest_version: 3,
         key: manifestPublicKey,
         name: 'NexDrop',
-        version: '0.1.0',
+        version: '0.2.0',
         description: 'Transfer files and text between your paired devices.',
         minimum_chrome_version: '120',
         permissions: ['storage', 'alarms', 'downloads', 'notifications', 'clipboardWrite'],

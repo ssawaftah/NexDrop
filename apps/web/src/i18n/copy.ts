@@ -25,6 +25,13 @@ const english = {
   failed: 'Transfer failed', file: 'File', sender: 'From', receiver: 'To', owner: 'Owner', deleteConfirm: 'Delete this transfer from the relay?',
   confirmFile: 'Confirm after saving the file on this device.', rejected: 'Invite or comparison code is invalid or expired.',
   setupError: 'Check the setup secret and whether the owner already exists.', busy: 'Transfer is busy. Wait a moment and retry.',
+  chromeQr: 'Chrome pairing QR code', showChromeQr: 'Show pairing QR code', newChromeQr: 'Generate a new QR code',
+  scanFromPhone: 'In NexDrop on your owner phone, open Settings and scan this code.',
+  scanChromeQr: 'Scan Chrome QR code', stopCamera: 'Close camera', cameraPreview: 'QR camera preview',
+  scanQrImage: 'Scan a QR image', cameraUnavailable: 'Camera unavailable. Allow camera access or select a QR image.',
+  qrInvalid: 'Select or scan a NexDrop Chrome pairing code.', qrExpired: 'This code expired. Generate a new code in Chrome.',
+  qrUsed: 'This code has already been used.', qrPaired: '{device} is paired.',
+  qrUnavailable: 'Pairing unavailable. Check the paired-device limit.',
   photo: 'Pairing QR code', downloads: 'Downloads', status: 'Transfer status',
 }
 const arabic: typeof english = {
@@ -54,6 +61,13 @@ const arabic: typeof english = {
   failed: 'تعذر النقل', file: 'ملف', sender: 'من', receiver: 'إلى', owner: 'المالك', deleteConfirm: 'هل تريد حذف هذا النقل من الخادم؟',
   confirmFile: 'أكّد بعد حفظ الملف على هذا الجهاز.', rejected: 'الدعوة أو رمز التحقق غير صالح أو منتهي الصلاحية.',
   setupError: 'تحقق من سر الإعداد ومن حالة إعداد جهاز المالك.', busy: 'النقل قيد المعالجة. انتظر قليلًا وأعد المحاولة.',
+  chromeQr: 'رمز QR لإقران Chrome', showChromeQr: 'عرض رمز QR للإقران', newChromeQr: 'إنشاء رمز QR جديد',
+  scanFromPhone: 'افتح الإعدادات في NexDrop على هاتف المالك وامسح هذا الرمز.',
+  scanChromeQr: 'مسح رمز QR لإضافة Chrome', stopCamera: 'إغلاق الكاميرا', cameraPreview: 'معاينة الكاميرا لمسح الرمز',
+  scanQrImage: 'مسح رمز QR من صورة', cameraUnavailable: 'الكاميرا غير متاحة. اسمح باستخدامها أو اختر صورة للرمز.',
+  qrInvalid: 'امسح رمز إقران Chrome في NexDrop أو اختر صورة له.', qrExpired: 'انتهت صلاحية الرمز. أنشئ رمزًا جديدًا في Chrome.',
+  qrUsed: 'استُخدم هذا الرمز من قبل.', qrPaired: 'تم إقران {device}.',
+  qrUnavailable: 'تعذّر الإقران. تحقق من الحد الأقصى للأجهزة المقترنة.',
   photo: 'رمز QR للإقران', downloads: 'التنزيلات', status: 'حالة النقل',
 }
 export const copy = { en: english, ar: arabic }

@@ -45,6 +45,7 @@ export async function cleanup(env: Env) {
     env.DB.prepare("INSERT INTO maintenance(key,value) VALUES ('r2_cursor',?) ON CONFLICT(key) DO UPDATE SET value=excluded.value")
       .bind(page.truncated ? page.cursor : ''),
     env.DB.prepare('DELETE FROM tickets WHERE expires_at<=?').bind(time),
+    env.DB.prepare('DELETE FROM chrome_pairings WHERE expires_at<=?').bind(time),
     env.DB.prepare('DELETE FROM pairings WHERE expires_at<=?').bind(time),
     env.DB.prepare('DELETE FROM rate WHERE window<?').bind(Math.floor(time / 60000) - 2),
     env.DB.prepare("DELETE FROM transfers WHERE id IN (SELECT id FROM transfers WHERE status='deleted' AND deleted_at<? LIMIT 500)")
