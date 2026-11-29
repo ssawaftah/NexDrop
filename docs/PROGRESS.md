@@ -18,6 +18,8 @@ The installed Chromium 156 distro build did not load the unpacked extension from
 
 The persistent local runtime also returned successful responses for the health endpoint and the PWA shell. A separate visual inspection found no horizontal overflow on the 320 px Arabic enrollment screen.
 
+The first GitHub Actions run reached browser installation after passing the other checks. Playwright 1.58.2 rejected the Ubuntu 26.04 runner image. CI now pins Ubuntu 24.04, which the installed Playwright version supports.
+
 ## Manual checks still unverified
 
 - Install and run on physical iOS Safari and Android Chrome devices. Exercise native photo selection, QR scanning, saving to the Files/downloads interface, Arabic and English keyboard navigation, and offline recovery. Verify with VoiceOver and TalkBack.
