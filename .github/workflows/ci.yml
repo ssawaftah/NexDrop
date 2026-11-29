@@ -22,3 +22,14 @@ jobs:
       - run: npm run test:integration
       - run: npx playwright install --with-deps chromium
       - run: npm run test:e2e
+      - name: Build Chrome extension for the live service
+        run: npm run build:extension
+        env:
+          NEXDROP_ORIGIN: https://nexdrop.idriverjo.workers.dev
+      - name: Upload production Chrome package
+        uses: actions/upload-artifact@v4
+        with:
+          name: NexDrop-Chrome-0.1.0
+          path: apps/extension/dist/
+          if-no-files-found: error
+          retention-days: 30
