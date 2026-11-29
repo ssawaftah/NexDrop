@@ -10,6 +10,10 @@ The Worker accepts only the configured HTTPS origin and exact Chrome extension o
 
 The deployment uses the account’s existing services without a change to its billing configuration. R2 usage beyond the account’s included Standard allowance can incur charges.
 
+## Chrome distribution
+
+The Checks workflow rebuilds the Chrome extension against the live HTTPS origin after the test suite succeeds. Download the **NexDrop-Chrome-0.1.0** artifact from the latest successful workflow run while signed in to the private repository. Each artifact stays available for 30 days. An unpacked build can also be regenerated with `NEXDROP_ORIGIN=https://nexdrop.idriverjo.workers.dev npm run build:extension`.
+
 ## Initial provisioning checklist
 
 1. Verify current Cloudflare docs and CLI for new Workers projects (see REFERENCES). Generate and document one supported configuration format, lock dependencies and configure local/staging/production separately. Worker serves built PWA static assets and API under one origin; create D1 and private R2 only after owner authorization. Do not assume existing credentials or account IDs.
