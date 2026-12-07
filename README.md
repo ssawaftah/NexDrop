@@ -6,9 +6,11 @@ NexDrop is a private, temporary file relay for one owner and up to five paired d
 
 Open [NexDrop](https://nexdrop.idriverjo.workers.dev/) on the phone you want to use as the owner device. If you want the installed app, use Safari’s Add to Home Screen on iOS or Chrome’s install menu on Android first. Open NexDrop from the home screen after installation. Choose **Set up the owner device** in the app or browser you plan to keep using and enter the one-time code supplied privately with the deployment.
 
-1. While signed in to GitHub, open [NexDrop-Chrome-0.1.0.zip](https://github.com/ssawaftah/NexDrop/blob/e023464e9414974055bcc2d6ed85e9cbea39a305/NexDrop-Chrome-0.1.0.zip), choose **Download raw file**, and extract it.
+1. While signed in to GitHub, open [NexDrop-Chrome-0.2.0.zip](https://github.com/ssawaftah/NexDrop/blob/chrome-packages/NexDrop-Chrome-0.2.0.zip), choose **Download raw file**, and extract it.
 2. In `chrome://extensions`, enable **Developer mode** and choose **Load unpacked**. Select the extracted folder containing `manifest.json`.
-3. In the phone’s **Settings**, create a pairing link. Paste it into the extension’s **Options**, compare the codes on both devices, approve from the phone, and finish pairing in Chrome.
+3. Open the unpaired extension and select **Show pairing QR code**. In NexDrop on the owner phone, open **Settings → Scan Chrome QR code**, grant camera access, and scan. The scan approves the device and Chrome signs in automatically. If the camera is unavailable, select a screenshot using **Scan a QR image**.
+
+To update an existing unpacked installation, extract the new files into the folder already loaded in Chrome and select **Reload** on the extension card. Its session stays in the same Chrome profile.
 
 The production package has the stable extension ID `hflgglbnlnkmgjpfofmafhepkeadeadd`. Use separate Chrome profiles to keep live and local sessions independent. Deployment, verification, and recovery details are in [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md).
 
@@ -33,7 +35,7 @@ Open `http://localhost:8787`, choose **Set up the owner device**, and enter the 
    NEXDROP_EXTENSION_ORIGINS=chrome-extension://YOUR_EXTENSION_ID npm run dev
    ```
 
-4. On the web app, go to **Settings**, create a pairing link, and copy the link or code. Open NexDrop’s extension options and paste it. Compare the six-digit code shown on both devices, approve it on the creator, and finish pairing on Chrome.
+4. Display the pairing QR in the Chrome extension and scan it from the owner’s **Settings** on the web app. A pairing link with manual confirmation remains available for devices that use that flow.
 5. Choose the recipient and send a test file. On Chrome, a download counts as received after Chrome confirms completion. On the phone, use **Confirm I saved it** after saving. Text is copied as plain text.
 
 To use a different local port, set `NEXDROP_LOCAL_PORT` for the emulator and build the extension with the corresponding `NEXDROP_ORIGIN`. The bundled manifest key keeps the extension ID stable across unpacked paths. Recheck the ID if the manifest key changes.

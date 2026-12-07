@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import QRCode from 'qrcode'
+import { ChromeScanner } from './ChromeScanner'
 import type { Api } from '../../../../packages/api-client/src/index'
 import type { Device, Pairing, Policy } from '../../../../packages/shared/src/index'
 import type { Copy } from '../i18n/copy'
@@ -38,6 +39,7 @@ export function Settings({ api, platform, devices, own, pending, policy, t, refr
     </div>}
     <div>
       <h3>{t.devices}</h3>
+      {platform.kind === 'web' && own?.role === 'owner' && <ChromeScanner api={api} t={t} changed={refresh} />}
       <button className="primary" disabled={busy} onClick={() => void action(async () => {
         const next = await api.invite()
         const link = platform.origin + '/#invite=' + next.invite

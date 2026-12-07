@@ -36,3 +36,8 @@ The first GitHub Actions run reached browser installation after passing the othe
 - Installation on physical iOS and Android devices and OS-level notifications remain manual checks. Live transfers used synthetic fixtures and the account’s billing configuration was left unchanged.
 - Production scheduled cleanup deleted all seven synthetic R2 objects. The temporary owner and peer records, device sessions, transfer records, and tickets were cleared. The bucket and installation were verified empty for the first owner.
 - GitHub Actions completed all checks and built the live Chrome artifact. The permanent private ZIP was read back through the repository API and matched the original byte for byte.
+
+
+## Chrome QR pairing
+
+Local checks cover camera-frame scanning, automatic sign-in, QR persistence across Chrome popup reloads, and image fallback. Integration checks cover expiry, one-time use, revoked tokens, non-owner rejection, and concurrent requests for the final device slot. The browser test supplies camera frames with the real generated QR. Physical iOS and Android camera behavior remains to be verified.

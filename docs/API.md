@@ -43,3 +43,13 @@ Prefer authenticated fetch; use a ticket only if Chrome downloads integration ne
 - `GET /transfers?direction=owner` lets the owner locate transfers involving inactive devices for deletion. `status=ready` on the inbox is used for periodic polling. The inbox does not list partial uploads.
 - Create accepts an optional UUID `batchId`. The clients set one for each selection and D1 enforces a maximum of ten reservations for each source and batch ID. A request without a batch ID creates a standalone transfer.
 - Empty payloads are rejected. Conflicting idempotency keys return 409, and inactive destinations return 404. The upload body uses `application/octet-stream`; the Worker validates UTF-8 for text while streaming.
+
+
+## Scan-to-pair for Chrome
+
+| Method and path | Purpose |
+|---|---|
+| POST /chrome-pairings | An unpaired Chrome client submits its label and the SHA-256 digest of a locally generated device token. Receives a device ID, separate scan token, and expiry. |
+| POST /chrome-pairings/scan | The authenticated owner web app submits the scan token to register the Chrome member atomically. The QR is valid for two minutes and each request can register only one device. |
+
+Chrome holds its original device token in trusted extension storage and checks `GET /devices` to enter the existing session flow when the owner approves the request. A public QR can authorize a pairing only when scanned inside the authenticated owner app. The scanner verifies the relay origin, keeps images on the phone, and never opens a URL from a scanned frame.

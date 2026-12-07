@@ -1,14 +1,19 @@
-import type { DownloadState, Platform } from '../../../web/src/lib/platform'
+import type { DownloadState, PendingChromePairing, Platform } from '../../../web/src/lib/platform'
 import { origin } from './config'
-import { getPreferences, getSession } from './storage'
+import { getPreferences, getSession, load } from './storage'
 
 export const extension: Platform = {
   kind: 'chrome',
   origin,
   session: getSession,
+  qrPairing: {
+    async load() { return (await load<PendingChromePairing>('qrPairing')) ?? null },
+    async save(qrPairing) { await chrome.storage.local.set({ qrPairing }) },
+  },
   async saveSession(session) {
     if (session) await chrome.storage.local.set({ session })
     else await chrome.storage.local.remove('session')
+    await chrome.storage.local.remove('qrPairing')
   },
   async loadSaves() { return [] },
   async recordSave() { return false },

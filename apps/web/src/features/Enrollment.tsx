@@ -4,6 +4,7 @@ import type { Api } from '../../../../packages/api-client/src/index'
 import type { Pairing, Session } from '../../../../packages/shared/src/index'
 import type { Copy } from '../i18n/copy'
 import { dateTime, errorText } from '../lib/format'
+import { ChromePairing } from './ChromePairing'
 import type { Platform } from '../lib/platform'
 
 function fragment() {
@@ -42,6 +43,7 @@ export function Enrollment({ api, platform, onSession, t }: { api: Api; platform
 
   return <section className="panel">
     <h2>{setup ? t.setup : t.pair}</h2>
+    {!setup && !claim && platform.qrPairing && <ChromePairing api={api} storage={platform.qrPairing} label={label} onSession={onSession} t={t} />}
     <form onSubmit={submit}>
       {claim ? <>
         <label>{t.compare}<output className="pair-code" dir="ltr">{claim.code}</output></label>

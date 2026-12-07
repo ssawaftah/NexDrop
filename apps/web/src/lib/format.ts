@@ -5,6 +5,9 @@ export function errorText(error: unknown, t: Copy) {
   if (!(error instanceof ApiError)) return t.unavailable
   if (error.status === 401 || error.code === 'FORBIDDEN') return t.forbidden
   switch (error.code) {
+    case 'QR_PAIRING_EXPIRED': return t.qrExpired
+    case 'QR_PAIRING_USED': return t.qrUsed
+    case 'QR_PAIRING_UNAVAILABLE': return t.qrUnavailable
     case 'APPROVAL_PENDING': return t.pending
     case 'INVITE_INVALID': case 'PAIRING_UNAVAILABLE': return t.rejected
     case 'BOOTSTRAP_DENIED': case 'BOOTSTRAP_DISABLED': case 'ALREADY_SETUP': return t.setupError
